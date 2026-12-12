@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetroUI — лаунчер для Android</title>
+  <meta name="description" content="MetroUI — лаунчер для Android со стеклянными иконками, 30 стилями часов, виджетами на экране блокировки и настраиваемой панелью управления.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0718'/%3E%3Cpath d='M18 44V22l14 15 14-15v22' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="grid"></span>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">M</span>
+      <span>MetroUI</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Возможности</a>
+      <a href="#clocks">Часы</a>
+      <a href="#panel">Панель</a>
+      <a href="#settings">Настройки</a>
+    </nav>
+    <a class="btn btn-small" href="#download">Скачать</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pill"><span class="dot"></span> Новый лаунчер · версия 1.0</div>
+        <h1>Твой Android.<br><span class="grad">Твой стиль.</span></h1>
+        <p class="lead">MetroUI меняет главный экран, экран блокировки и панель управления. Стеклянные иконки, 30 вариантов часов, виджеты и полный контроль над дизайном.</p>
+        <div class="hero-actions">
+          <a class="btn" href="download/metroUI.apk" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Скачать APK
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/1metroharta/metroUI" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" fill="currentColor"/></svg>
+            GitHub
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li>Android 8.0+</li>
+          <li>Без рекламы</li>
+          <li>Все настройки внутри</li>
+        </ul>
+      </div>
+
+      <div class="phones" aria-label="Превью интерфейса MetroUI">
+        <div class="phone phone-back">
+          <div class="screen lock-screen">
+            <div class="lock-top">
+              <span class="lock-icon">⌁</span>
+              <span>MetroUI · заблокировано</span>
+              <span class="battery">86%</span>
+            </div>
+            <div class="lock-clock glass" id="mockClock">09:41</div>
+            <div class="lock-date">Воскресенье, 12 декабря</div>
+            <div class="mini-widget weather">
+              <div class="mini-icon sun"></div>
+              <div><strong>21°</strong><span>Москва · ясно</span></div>
+              <em>Демо</em>
+            </div>
+            <div class="mini-widget media">
+              <div class="cover"><i></i><i></i><i></i></div>
+              <div><strong>Управление медиа</strong><span>Текущая сессия</span></div>
+            </div>
+            <div class="unlock">Наверх, чтобы разблокировать <span>↑</span></div>
+          </div>
+        </div>
+
+        <div class="phone phone-main">
+          <div class="screen home-screen">
+            <div class="status"><span>08:41</span><span>5G ▮▮▮ 86%</span></div>
+            <div class="home-top">
+              <div>
+                <div class="greeting">Доброе утро</div>
+                <div class="date">Воскресенье, 12 декабря</div>
+              </div>
+              <div class="home-icons">
+                <span>⌄</span><span>▦</span><span>⚙</span>
+              </div>
+            </div>
+            <div class="home-time">09:41<span>AM</span></div>
+            <div class="widget-row">
+              <div class="hero-widget">
+                <div class="mini-icon sun"></div>
+                <div><strong>21°</strong><span>Москва</span></div>
+                <em>Демо</em>
+              </div>
+              <div class="hero-widget music">
+                <div class="cover"><i></i><i></i><i></i></div>
+                <div><strong>Медиа</strong><span>▶ ⏭</span></div>
+              </div>
+            </div>
+            <div class="app-grid">
+              <div class="app"><span class="app-icon i1">☁</span><em>Погода</em></div>
+              <div class="app"><span class="app-icon i2">▶</span><em>Музыка</em></div>
+              <div class="app"><span class="app-icon i3">✉</span><em>Почта</em></div>
+              <div class="app"><span class="app-icon i4">◉</span><em>Камера</em></div>
+              <div class="app"><span class="app-icon i5">◧</span><em>Файлы</em></div>
+              <div class="app"><span class="app-icon i6">✦</span><em>Фото</em></div>
+              <div class="app"><span class="app-icon i7">◎</span><em>Карты</em></div>
+              <div class="app"><span class="app-icon i8">▤</span><em>Заметки</em></div>
+            </div>
+            <div class="dots"><i class="on"></i><i></i></div>
+            <div class="recent"><span>НЕДАВНИЕ</span><b class="r1"></b><b class="r2"></b><b class="r3"></b><b class="r4"></b><em>Все приложения</em></div>
+            <div class="dock">
+              <span class="app-icon i4">◉</span>
+              <span class="app-icon i3">✉</span>
+              <span class="app-icon i2">▶</span>
+              <span class="app-icon i6">✦</span>
+              <span class="dock-all">▦</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone phone-side">
+          <div class="screen panel-screen">
+            <div class="panel-head">
+              <div><strong>09:41</strong><span>Воскресенье, 12 декабря</span></div>
+              <span class="panel-close">×</span>
+            </div>
+            <div class="slider"><label>Яркость <b>64%</b></label><div class="track"><i style="width:64%"></i></div></div>
+            <div class="slider"><label>Медиа <b>38%</b></label><div class="track"><i style="width:38%"></i></div></div>
+            <div class="tiles">
+              <div class="tile on">Wi-Fi</div>
+              <div class="tile">Bluetooth</div>
+              <div class="tile on">Фонарь</div>
+              <div class="tile">Тишина</div>
+              <div class="tile">Поворот</div>
+              <div class="tile">Экран</div>
+              <div class="tile">Настройки</div>
+              <div class="tile">Авиарежим</div>
+            </div>
+            <div class="panel-label">ВИДЖЕТЫ</div>
+            <div class="panel-widget">
+              <div class="cover"><i></i><i></i><i></i></div>
+              <div><strong>Медиа</strong><span>▶ ⏸ ⏭</span></div>
+            </div>
+            <div class="panel-game">
+              <div class="game-head"><span>Игра на реакцию</span><em>Лучший 218 мс</em></div>
+              <div class="game-body"><b>Нажми на точку</b><span class="target"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="section-head">
+        <div class="pill"><span class="dot"></span> Возможности</div>
+        <h2>Один лаунчер.<br>Много характера.</h2>
+        <p>Меняй почти всё: форму и стиль иконок, сетку, фон, часы, виджеты и панель управления.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon glass">◈</div>
+          <h3>Главный экран</h3>
+          <p>Стеклянные, градиентные, моно и неоновые иконки. Сетка, размер, радиус, подписи и прозрачность стекла.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">◷</div>
+          <h3>30 стилей часов</h3>
+          <p>От строгих цифр до стекла, неона, флип-карточек и аналоговых циферблатов. Выбирай под настроение.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">▣</div>
+          <h3>Виджеты везде</h3>
+          <p>Погода, музыка, батарея, календарь, заметки, таймер, цитаты и быстрые переключатели.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⌁</div>
+          <h3>Экран блокировки</h3>
+          <p>Виджеты приложений прямо на локскрине, живые уведомления, PIN-код и фонарик.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⌄</div>
+          <h3>Панель управления</h3>
+          <p>Яркость, громкость, плитки, виджеты и мини-игра. Собери панель под свои привычки.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">↔</div>
+          <h3>Быстрое переключение</h3>
+          <p>Нижняя полоса недавних приложений и док на четыре приложения. Меньше лишних движений.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="clocks" id="clocks">
+      <div class="lock-preview">
+        <div class="phone phone-lock">
+          <div class="screen lock-screen">
+            <div class="lock-top"><span>MetroUI</span><span>86%</span></div>
+            <div class="lock-clock glass" id="demoClock">09:41</div>
+            <div class="lock-date">Нажми на стиль справа</div>
+            <div class="mini-widget calendar">
+              <div class="cal-head">Декабрь</div>
+              <div class="cal-grid">
+                <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i>
+                <i>8</i><i>9</i><i>10</i><i>11</i><i class="today">12</i><i>13</i><i>14</i>
+              </div>
+            </div>
+            <div class="unlock">Наверх, чтобы разблокировать <span>↑</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="clock-copy">
+        <div class="pill"><span class="dot"></span> 30 вариантов</div>
+        <h2>Часы, которые<br>не надоедают.</h2>
+        <p>Каждый стиль — это отдельный дизайн. Стеклянная панель, неон, градиент, контур, флип, аналог и другие. Нажми на стиль, чтобы увидеть его в превью.</p>
+        <div class="clock-chips" id="clockChips">
+          <button data-style="digits">Bold digits</button>
+          <button class="active" data-style="glass">Стекло</button>
+          <button data-style="neon">Неон</button>
+          <button data-style="gradient">Градиент</button>
+          <button data-style="outline">Контур</button>
+          <button data-style="serif">Serif</button>
+          <button data-style="mono">Mono</button>
+          <button data-style="flip">Флип</button>
+          <button data-style="rainbow">Радуга</button>
+          <button data-style="retro">Ретро</button>
+          <button data-style="hero">Hero</button>
+          <button data-style="thin">Тонкие</button>
+        </div>
+        <p class="tiny">В приложении доступны все 30 стилей: Stacked, Split, Vertical, Dots, Glass analog и другие.</p>
+      </div>
+    </section>
+
+    <section class="panel-feature" id="panel">
+      <div class="section-head left">
+        <div class="pill"><span class="dot"></span> Панель управления</div>
+        <h2>Всё важное —<br>одним движением.</h2>
+        <p>Потяни вниз на главном экране. Настрой яркость и громкость, включи фонарик, поставь таймер, сделай заметку или сыграй в игру на реакцию.</p>
+      </div>
+      <div class="panel-bullets">
+        <div class="bullet"><b>01</b><div><h3>Живые плитки</h3><p>Фонарь, тишина и поворот работают сразу. Остальные открывают системные панели Android.</p></div></div>
+        <div class="bullet"><b>02</b><div><h3>Свои виджеты</h3><p>Выбери музыку, заметки, таймер, календарь или батарею для панели.</p></div></div>
+        <div class="bullet"><b>03</b><div><h3>Мини-игра</h3><p>Игра на реакцию с сохранением рекорда. Пауза на пару секунд.</p></div></div>
+      </div>
+    </section>
+
+    <section class="settings" id="settings">
+      <div class="settings-copy">
+        <div class="pill"><span class="dot"></span> Настройки</div>
+        <h2>Красивый лаунчер.<br>Понятные настройки.</h2>
+        <p>Пять разделов: стиль, главный экран, локскрин, панель и система. Превью обновляется сразу, без перезапуска.</p>
+        <ul class="checklist">
+          <li>Темы: тёмная, AMOLED, светлая и авто</li>
+          <li>8 акцентных цветов и 9 фонов</li>
+          <li>Выбор приложений для дока</li>
+          <li>Скрытые приложения и сортировка</li>
+          <li>Свой PIN и виджеты локскрина</li>
+          <li>Сброс всех настроек одной кнопкой</li>
+        </ul>
+      </div>
+      <div class="settings-mock">
+        <div class="settings-top"><span class="back">←</span><div><strong>Настройки</strong><span>Сделай MetroUI своим</span></div><span class="preview-btn">Превью локскрина</span></div>
+        <div class="tabs"><span class="active">Стиль</span><span>Главный</span><span>Локскрин</span><span>Панель</span><span>Система</span></div>
+        <div class="setting-card">
+          <div class="setting-title">ТЕМА</div>
+          <div class="setting-chips"><span class="active">Тёмная</span><span>AMOLED</span><span>Светлая</span><span>Авто</span></div>
+          <div class="swatches"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="setting-card">
+          <div class="setting-title">ОБОИ</div>
+          <div class="wallpapers"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w5"></i></div>
+        </div>
+        <div class="setting-card">
+          <div class="setting-title">ИКОНКИ</div>
+          <div class="setting-chips"><span class="active">Стекло</span><span>Градиент</span><span>Моно</span><span>Неон</span></div>
+          <div class="setting-row"><span>Размер</span><div class="track"><i style="width:62%"></i></div><b>54 dp</b></div>
+          <div class="setting-row"><span>Подписи</span><span class="toggle on"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="download-card">
+        <div class="download-glow"></div>
+        <div class="pill"><span class="dot"></span> Скачать</div>
+        <h2>Поставь MetroUI<br>за минуту.</h2>
+        <p>Скачай APK, открой файл на телефоне и разреши установку. После установки нажми «Домой» и выбери MetroUI лаунчером по умолчанию.</p>
+        <div class="download-actions">
+          <a class="btn btn-big" href="download/metroUI.apk" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Скачать metroUI.apk
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/1metroharta/metroUI/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        </div>
+        <div class="reqs">
+          <div><b>Android 8.0+</b><span>API 26 и выше</span></div>
+          <div><b>Сборка в GitHub Actions</b><span>APK обновляется автоматически</span></div>
+          <div><b>Без интернета</b><span>Основной UI офлайн</span></div>
+        </div>
+        <p class="tiny">Неофициальная сборка. Разреши установку из неизвестных источников для браузера или файлового менеджера.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="brand-mark">M</span><span>MetroUI</span></div>
+    <p>Лаунчер для Android. Сделано с вниманием к деталям.</p>
+    <div class="footer-links">
+      <a href="https://github.com/1metroharta/metroUI" target="_blank" rel="noopener">GitHub</a>
+      <a href="#features">Возможности</a>
+      <a href="#download">Скачать</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
