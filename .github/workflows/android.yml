@@ -40,7 +40,16 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" 2>&1 | tee build.log
+
+      - name: Report build failure
+        if: failure()
+        working-directory: android
+        run: |
+          tail -80 build.log
+          MSG=$(grep -E "^e: |FAILURE:|What went wrong|Caused by|Execution failed|OutOfMemory|Could not" build.log | tail -12 | tr '\n' '|' | cut -c1-3000)
+          echo "::error title=Gradle build failed::$MSG"
 
       - name: Prepare APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk metroUI.apk
