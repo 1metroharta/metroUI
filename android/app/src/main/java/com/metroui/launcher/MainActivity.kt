@@ -45,6 +45,7 @@ import com.metroui.launcher.data.LauncherSettings
 import com.metroui.launcher.data.SettingsStore
 import com.metroui.launcher.ui.AppDrawer
 import com.metroui.launcher.ui.ControlCenter
+import com.metroui.launcher.ui.CrashScreen
 import com.metroui.launcher.ui.ClockPickerDialog
 import com.metroui.launcher.ui.HomeScreen
 import com.metroui.launcher.ui.OnboardingCard
@@ -52,19 +53,51 @@ import com.metroui.launcher.ui.SettingsScreen
 import com.metroui.launcher.ui.components.GlassCard
 import com.metroui.launcher.ui.components.rememberSystemWallpaper
 import com.metroui.launcher.ui.theme.MetroTheme
+import com.metroui.launcher.util.CrashLog
 import com.metroui.launcher.util.SystemActions
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SettingsStore.init(applicationContext)
+        CrashLog.trace("MainActivity.onCreate")
         enableEdgeToEdge()
+
+        val crash = CrashLog.lastCrash()
+        if (crash != null) {
+            setContent {
+                CrashScreen(
+                    report = crash,
+                    onRetry = {
+                        CrashLog.clear()
+                        recreate()
+                    },
+                    onForget = {
+                        CrashLog.clear()
+                        recreate()
+                    }
+                )
+            }
+            return
+        }
+
         setContent {
+            LaunchedEffect(Unit) { CrashLog.trace("MainActivity.first frame") }
             val settings by SettingsStore.state.collectAsStateWithLifecycle()
             MetroTheme(settings) {
                 LauncherRoot(this, settings)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        CrashLog.trace("MainActivity.onResume")
+    }
+
+    override fun onPause() {
+        CrashLog.trace("MainActivity.onPause")
+        super.onPause()
     }
 }
 
@@ -89,7 +122,11 @@ fun LauncherRoot(activity: ComponentActivity, settings: LauncherSettings) {
     var onboarding by remember { mutableStateOf(!settings.onboarded) }
     var clockPickerOpen by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) { AppsRepository.load(context) }
+    LaunchedEffect(Unit) {
+        CrashLog.trace("loading apps")
+        runCatching { AppsRepository.load(context) }
+        CrashLog.trace("apps loaded: ${AppsRepository.apps.value.size}")
+    }
 
     BackHandler(enabled = settingsOpen || drawerOpen || panelOpen) {
         when {

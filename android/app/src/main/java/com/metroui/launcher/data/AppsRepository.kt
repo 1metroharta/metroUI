@@ -26,7 +26,7 @@ object AppsRepository {
                 .mapNotNull { ri ->
                     runCatching {
                         val icon = ri.loadIcon(pm)
-                            .toBitmap(192, 192, android.graphics.Bitmap.Config.ARGB_8888)
+                            .toBitmap(144, 144, android.graphics.Bitmap.Config.ARGB_8888)
                             .asImageBitmap()
                         AppEntry(
                             packageName = ri.activityInfo.packageName,

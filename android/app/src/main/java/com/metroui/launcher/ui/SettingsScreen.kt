@@ -670,7 +670,7 @@ private fun SystemTab(
         SettingsRow(Icons.Rounded.Star, "Weather city", settings.weatherCity, trailing = {
             Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
         }, onClick = onCity)
-        SettingsRow(Icons.Rounded.Info, "Version", "MetroUI 1.0.0", trailing = {
+        SettingsRow(Icons.Rounded.Info, "Version", "MetroUI 1.0.1", trailing = {
             Text("Build 1", color = p.muted, fontSize = 10.sp)
         })
         SettingsRow(
