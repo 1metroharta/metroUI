@@ -66,6 +66,7 @@ import com.metroui.launcher.ui.components.toggleVisual
 import com.metroui.launcher.ui.theme.LocalMetro
 import com.metroui.launcher.util.SystemActions
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -154,7 +155,7 @@ fun ControlCenter(
                         color = p.text, fontSize = 28.sp, fontWeight = FontWeight.Light
                     )
                     Text(
-                        now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())).replaceFirstChar { it.uppercase() },
+                        LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())).replaceFirstChar { it.uppercase() },
                         color = p.muted, fontSize = 11.sp
                     )
                 }

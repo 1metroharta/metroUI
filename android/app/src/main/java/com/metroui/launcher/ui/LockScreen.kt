@@ -70,6 +70,7 @@ import com.metroui.launcher.ui.theme.LocalMetro
 import com.metroui.launcher.util.NotificationHub
 import com.metroui.launcher.util.SystemActions
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -140,7 +141,7 @@ fun LockScreen(
 
             if (settings.lockShowDate) {
                 Text(
-                    now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
+                    LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
                         .replaceFirstChar { it.uppercase() },
                     color = p.muted,
                     fontSize = 11.sp,

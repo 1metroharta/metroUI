@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import com.metroui.launcher.data.ClockStyle
 import com.metroui.launcher.ui.theme.LocalMetro
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -79,7 +80,7 @@ fun ClockFace(
     val ss = time.second.toString().padStart(2, '0')
     val ampm = if (time.hour < 12) "AM" else "PM"
     val showAmPm = !use24h
-    val dateText = time.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
+    val dateText = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
         .replaceFirstChar { it.uppercase() }
     val timeText = if (showSeconds) "$hh:$mm:$ss" else "$hh:$mm"
 

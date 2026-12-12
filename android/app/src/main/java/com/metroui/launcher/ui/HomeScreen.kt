@@ -74,6 +74,7 @@ import com.metroui.launcher.ui.components.rememberBatteryInfo
 import com.metroui.launcher.ui.components.toggleVisual
 import com.metroui.launcher.ui.theme.LocalMetro
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -118,7 +119,7 @@ fun HomeScreen(
         if (settings.showSeconds) base + ":" + now.second.toString().padStart(2, '0') else base
     }
     val dateText = remember(now) {
-        now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())).replaceFirstChar { it.uppercase() }
+        LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())).replaceFirstChar { it.uppercase() }
     }
     val greeting = when (now.hour) {
         in 5..11 -> "Good morning"
