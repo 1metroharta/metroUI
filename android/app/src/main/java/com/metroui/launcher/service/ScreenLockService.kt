@@ -19,14 +19,14 @@ class ScreenLockService : Service() {
         super.onCreate()
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Lock screen",
+            "Экран блокировки",
             NotificationManager.IMPORTANCE_MIN
-        ).apply { description = "Keeps the MetroUI lock screen ready." }
+        ).apply { description = "Держит экран блокировки MetroUI готовым." }
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         val notification: Notification = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_lock)
-            .setContentTitle("MetroUI lock screen")
-            .setContentText("Lock screen overlay is active")
+            .setContentTitle("Экран блокировки MetroUI")
+            .setContentText("Экран блокировки включён")
             .setOngoing(true)
             .build()
         startForeground(11, notification)

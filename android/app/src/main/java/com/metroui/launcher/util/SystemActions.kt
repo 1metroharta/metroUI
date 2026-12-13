@@ -138,6 +138,27 @@ object SystemActions {
         open(context, Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
     fun openUsageAccess(context: Context) = open(context, Settings.ACTION_USAGE_ACCESS_SETTINGS)
 
+    fun openWriteSettings(context: Context) =
+        open(context, Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:${context.packageName}"))
+
+    fun openAppNotificationSettings(context: Context) {
+        val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { context.startActivity(intent) }.onFailure {
+            open(context, Settings.ACTION_SETTINGS)
+        }
+    }
+
+    fun openBatteryOptimization(context: Context) {
+        val request = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+            .setData(Uri.parse("package:${context.packageName}"))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { context.startActivity(request) }.onFailure {
+            open(context, Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+        }
+    }
+
     fun setSystemWallpaper(context: Context, uri: Uri) {
         runCatching {
             val manager = android.app.WallpaperManager.getInstance(context)

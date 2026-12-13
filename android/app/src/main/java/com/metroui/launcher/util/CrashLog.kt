@@ -41,7 +41,7 @@ object CrashLog {
         if (!::dir.isInitialized) return
         val stack = StringWriter().also { error.printStackTrace(PrintWriter(it)) }.toString()
         val text = buildString {
-            appendLine("MetroUI crash report")
+            appendLine("Отчёт об ошибке MetroUI")
             appendLine("Time: ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())}")
             appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine("Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")

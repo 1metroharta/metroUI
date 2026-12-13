@@ -117,13 +117,14 @@ fun SettingsScreen(
     apps: List<AppEntry>,
     onClose: () -> Unit,
     onEditNotes: () -> Unit,
-    onPreviewClock: () -> Unit
+    onPreviewClock: () -> Unit,
+    onOpenSetup: () -> Unit
 ) {
     val p = LocalMetro.current
     val context = LocalContext.current
     val wallpaper = rememberSystemWallpaper(settings.useSystemWallpaper)
     var tab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Style", "Home", "Lock", "Panel", "System")
+    val tabs = listOf("Стиль", "Главный", "Локскрин", "Панель", "Система")
 
     var dockPicker by remember { mutableStateOf(false) }
     var hiddenPicker by remember { mutableStateOf(false) }
@@ -145,8 +146,8 @@ fun SettingsScreen(
             Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 GlassIconButton(Icons.Rounded.ArrowBack, onClose, 38.dp)
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text("Settings", color = p.text, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                    Text("Make MetroUI yours", color = p.muted, fontSize = 10.sp)
+                    Text("Настройки", color = p.text, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                    Text("Настройте MetroUI под себя", color = p.muted, fontSize = 10.sp)
                 }
                 Box(
                     Modifier
@@ -155,7 +156,7 @@ fun SettingsScreen(
                         .clickable { openLock(context, preview = true) }
                         .padding(horizontal = 12.dp, vertical = 7.dp)
                 ) {
-                    Text("Preview lock", color = p.accent, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Просмотр локскрина", color = p.accent, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -198,7 +199,8 @@ fun SettingsScreen(
                         settings = settings,
                         update = ::update,
                         onReset = { resetDialog = true },
-                        onCity = { cityDialog = true }
+                        onCity = { cityDialog = true },
+                        onSetup = onOpenSetup
                     )
                 }
             }
@@ -207,7 +209,7 @@ fun SettingsScreen(
 
     if (dockPicker) {
         AppPickerDialog(
-            title = "Dock apps",
+            title = "Приложения в доке",
             apps = apps,
             selected = settings.dockApps.ifEmpty {
                 apps.take(4).map { it.packageName }
@@ -219,7 +221,7 @@ fun SettingsScreen(
 
     if (hiddenPicker) {
         AppPickerDialog(
-            title = "Hidden apps",
+            title = "Скрытые приложения",
             apps = apps,
             selected = settings.hiddenApps.toList(),
             onDone = { list -> update { it.copy(hiddenApps = list.toSet()) }; hiddenPicker = false },
@@ -229,7 +231,7 @@ fun SettingsScreen(
 
     if (pinDialog) {
         TextInputDialog(
-            title = "Set 4-digit PIN",
+            title = "PIN из 4 цифр",
             initial = settings.lockPin,
             numeric = true,
             onSave = { value ->
@@ -242,7 +244,7 @@ fun SettingsScreen(
 
     if (cityDialog) {
         TextInputDialog(
-            title = "Weather city",
+            title = "Город для погоды",
             initial = settings.weatherCity,
             numeric = false,
             onSave = { value -> update { it.copy(weatherCity = value) }; cityDialog = false },
@@ -253,15 +255,15 @@ fun SettingsScreen(
     if (resetDialog) {
         AlertDialog(
             onDismissRequest = { resetDialog = false },
-            title = { Text("Reset MetroUI?") },
-            text = { Text("All appearance, home, lock and panel settings return to defaults. Installed apps stay untouched.") },
+            title = { Text("Сбросить MetroUI?") },
+            text = { Text("Все настройки вида, главного экрана, локскрина и панели вернутся к исходным. Приложения не пострадают.") },
             confirmButton = {
                 TextButton(onClick = {
                     SettingsStore.reset()
                     resetDialog = false
-                }) { Text("Reset everything") }
+                }) { Text("Сбросить всё") }
             },
-            dismissButton = { TextButton(onClick = { resetDialog = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { resetDialog = false }) { Text("Отмена") } }
         )
     }
 }
@@ -276,7 +278,7 @@ private fun StyleTab(
 ) {
     val p = LocalMetro.current
     val context = LocalContext.current
-    SettingsGroup("Theme") {
+    SettingsGroup("Тема") {
         SelectChips(
             items = ThemeMode.entries,
             isSelected = { it == settings.themeMode },
@@ -295,7 +297,7 @@ private fun StyleTab(
         }
     }
 
-    SettingsGroup("Wallpaper") {
+    SettingsGroup("Обои") {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(vertical = 4.dp)) {
             items(WallpaperStyle.entries.toList()) { style ->
                 WallpaperThumb(style, settings.wallpaper == style, onClick = {
@@ -304,8 +306,8 @@ private fun StyleTab(
             }
         }
         SwitchRow(
-            Icons.Rounded.Wallpaper, "Use system wallpaper",
-            "Mirror your Android wallpaper", settings.useSystemWallpaper
+            Icons.Rounded.Wallpaper, "Системные обои",
+            "Показывать обои Android", settings.useSystemWallpaper
         ) { update { s -> s.copy(useSystemWallpaper = it, wallpaper = if (it) WallpaperStyle.SYSTEM else s.wallpaper) } }
         SliderRow(
             Icons.Rounded.Palette, "Dim", settings.wallpaperDim,
@@ -315,27 +317,27 @@ private fun StyleTab(
             Icons.Rounded.Palette, "Blur", settings.wallpaperBlur,
             "${(settings.wallpaperBlur * 100).roundToInt()}%"
         ) { update { s -> s.copy(wallpaperBlur = it) } }
-        SettingsRow(Icons.Rounded.Wallpaper, "Android wallpaper picker", "Pick a new system image", trailing = {
+        SettingsRow(Icons.Rounded.Wallpaper, "Выбрать обои Android", "Сменить изображение", trailing = {
             Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
         }, onClick = { SystemActions.openWallpaper(context) })
     }
 
-    SettingsGroup("Glass and shape") {
+    SettingsGroup("Стекло и форма") {
         SliderRow(
-            Icons.Rounded.Star, "Glass tint", settings.glassTint,
+            Icons.Rounded.Star, "Прозрачность стекла", settings.glassTint,
             "${(settings.glassTint * 100).roundToInt()}%"
         ) { update { s -> s.copy(glassTint = it) } }
         SliderRow(
-            Icons.Rounded.GridView, "Icon corner radius", settings.cornerRadius / 40f,
+            Icons.Rounded.GridView, "Скругление иконок", settings.cornerRadius / 40f,
             "${settings.cornerRadius} dp"
         ) { update { s -> s.copy(cornerRadius = (it * 40).roundToInt().coerceIn(8, 40)) } }
         SliderRow(
-            Icons.Rounded.Settings, "Font scale", (settings.fontScale - 0.8f) / 0.5f,
+            Icons.Rounded.Settings, "Размер текста", (settings.fontScale - 0.8f) / 0.5f,
             "${(settings.fontScale * 100).roundToInt()}%"
         ) { update { s -> s.copy(fontScale = 0.8f + it * 0.5f) } }
     }
 
-    SettingsGroup("App icons") {
+    SettingsGroup("Иконки") {
         SelectChips(
             items = IconStyle.entries,
             isSelected = { it == settings.iconStyle },
@@ -347,14 +349,14 @@ private fun StyleTab(
             label = { it.label }
         ) { update { s -> s.copy(iconShape = it) } }
         SliderRow(
-            Icons.Rounded.Apps, "Icon size", (settings.iconSize - 40) / 36f,
+            Icons.Rounded.Apps, "Размер иконок", (settings.iconSize - 40) / 36f,
             "${settings.iconSize} dp"
         ) { update { s -> s.copy(iconSize = (40 + it * 36).roundToInt().coerceIn(40, 76)) } }
         SwitchRow(
-            Icons.Rounded.Apps, "Show app labels", "Names under icons", settings.showLabels
+            Icons.Rounded.Apps, "Подписи приложений", "Названия под иконками", settings.showLabels
         ) { update { s -> s.copy(showLabels = it) } }
         if (apps.isNotEmpty()) {
-            Text("LIVE PREVIEW", color = p.muted, fontSize = 9.sp, letterSpacing = 1.4.sp, modifier = Modifier.padding(top = 10.dp, start = 2.dp))
+            Text("ПРЕДПРОСМОТР", color = p.muted, fontSize = 9.sp, letterSpacing = 1.4.sp, modifier = Modifier.padding(top = 10.dp, start = 2.dp))
             Row(
                 Modifier.fillMaxWidth().padding(top = 8.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly
@@ -390,7 +392,7 @@ private fun HomeTab(
     onEditNotes: () -> Unit
 ) {
     val p = LocalMetro.current
-    SettingsGroup("Grid and layout") {
+    SettingsGroup("Сетка и вид") {
         SliderRow(
             Icons.Rounded.GridView, "Columns", (settings.gridColumns - 3) / 3f,
             "${settings.gridColumns}", range = 0f..1f
@@ -400,45 +402,45 @@ private fun HomeTab(
             "${settings.gridRows}", range = 0f..1f
         ) { update { s -> s.copy(gridRows = (3 + it * 3).roundToInt().coerceIn(3, 6)) } }
         SliderRow(
-            Icons.Rounded.Apps, "Drawer columns", (settings.appDrawerColumns - 3) / 3f,
+            Icons.Rounded.Apps, "Столбцы в меню", (settings.appDrawerColumns - 3) / 3f,
             "${settings.appDrawerColumns}", range = 0f..1f
         ) { update { s -> s.copy(appDrawerColumns = (3 + it * 3).roundToInt().coerceIn(3, 6)) } }
-        SwitchRow(Icons.Rounded.Search, "Search bar", "Search pill above the app grid", settings.showSearchBar) {
+        SwitchRow(Icons.Rounded.Search, "Строка поиска", "Поле поиска над сеткой", settings.showSearchBar) {
             update { s -> s.copy(showSearchBar = it) }
         }
-        SwitchRow(Icons.Rounded.Settings, "Status row", "Greeting, battery and shortcuts", settings.showStatusBar) {
+        SwitchRow(Icons.Rounded.Settings, "Верхняя строка", "Приветствие, батарея и кнопки", settings.showStatusBar) {
             update { s -> s.copy(showStatusBar = it) }
         }
     }
 
-    SettingsGroup("Clock and labels") {
-        SwitchRow(Icons.Rounded.Settings, "24-hour clock", "Use 24h format", settings.use24h) {
+    SettingsGroup("Часы и подписи") {
+        SwitchRow(Icons.Rounded.Settings, "24-часовой формат", "Формат времени", settings.use24h) {
             update { s -> s.copy(use24h = it) }
         }
-        SwitchRow(Icons.Rounded.Settings, "Seconds", "Show seconds on the home clock", settings.showSeconds) {
+        SwitchRow(Icons.Rounded.Settings, "Seconds", "Секунды на главном экране", settings.showSeconds) {
             update { s -> s.copy(showSeconds = it) }
         }
-        SwitchRow(Icons.Rounded.Settings, "Battery percentage", null, settings.showBatteryPercent) {
+        SwitchRow(Icons.Rounded.Settings, "Процент батареи", null, settings.showBatteryPercent) {
             update { s -> s.copy(showBatteryPercent = it) }
         }
     }
 
-    SettingsGroup("Dock and quick switch") {
-        SwitchRow(Icons.Rounded.Apps, "Bottom dock", "Glass bar with four apps", settings.showDock) {
+    SettingsGroup("Док и недавние") {
+        SwitchRow(Icons.Rounded.Apps, "Нижний док", "Стеклянная панель с приложениями", settings.showDock) {
             update { s -> s.copy(showDock = it) }
         }
-        SwitchRow(Icons.Rounded.Star, "Recent apps strip", "Quick switch between apps", settings.showQuickSwitch) {
+        SwitchRow(Icons.Rounded.Star, "Строка недавних", "Быстрое переключение", settings.showQuickSwitch) {
             update { s -> s.copy(showQuickSwitch = it) }
         }
         SettingsRow(
-            Icons.Rounded.Apps, "Dock apps",
-            if (settings.dockApps.isEmpty()) "Default: first four apps" else "${settings.dockApps.size} chosen",
+            Icons.Rounded.Apps, "Приложения в доке",
+            if (settings.dockApps.isEmpty()) "По умолчанию: первые четыре" else "${settings.dockApps.size} выбрано",
             trailing = { Icon(Icons.Rounded.ChevronRight, null, tint = p.muted) },
             onClick = onChooseDock
         )
     }
 
-    SettingsGroup("Widgets") {
+    SettingsGroup("Виджеты") {
         SelectChips(
             items = HomeWidget.entries,
             isSelected = { it in settings.homeWidgets },
@@ -448,20 +450,20 @@ private fun HomeTab(
                 s.copy(homeWidgets = if (widget in s.homeWidgets) s.homeWidgets - widget else s.homeWidgets + widget)
             }
         }
-        SettingsRow(Icons.Rounded.Settings, "Quick note", "Edit the note widget text", trailing = {
+        SettingsRow(Icons.Rounded.Settings, "Быстрая заметка", "Текст виджета заметки", trailing = {
             Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
         }, onClick = onEditNotes)
     }
 
-    SettingsGroup("Apps") {
+    SettingsGroup("Приложения") {
         SelectChips(
             items = SortMode.entries,
             isSelected = { it == settings.appSort },
             label = { it.label }
         ) { update { s -> s.copy(appSort = it) } }
         SettingsRow(
-            Icons.Rounded.Apps, "Hidden apps",
-            "${settings.hiddenApps.size} hidden",
+            Icons.Rounded.Apps, "Скрытые приложения",
+            "${settings.hiddenApps.size} скрыто",
             trailing = { Icon(Icons.Rounded.ChevronRight, null, tint = p.muted) },
             onClick = onHideApps
         )
@@ -479,28 +481,28 @@ private fun LockTab(
 ) {
     val p = LocalMetro.current
     val context = LocalContext.current
-    SettingsGroup("Lock screen") {
-        SwitchRow(Icons.Rounded.Lock, "Enable lock screen", "Custom MetroUI lock screen", settings.lockEnabled) {
+    SettingsGroup("Экран блокировки") {
+        SwitchRow(Icons.Rounded.Lock, "Включить экран блокировки", "Свой экран блокировки MetroUI", settings.lockEnabled) {
             update { s -> s.copy(lockEnabled = it) }
         }
-        SwitchRow(Icons.Rounded.Notifications, "Show notifications", "Needs notification access", settings.lockShowNotifications) {
+        SwitchRow(Icons.Rounded.Notifications, "Показывать уведомления", "Нужен доступ к уведомлениям", settings.lockShowNotifications) {
             update { s -> s.copy(lockShowNotifications = it) }
             if (it) SystemActions.openNotificationAccess(context)
         }
-        SwitchRow(Icons.Rounded.Lock, "Show date", null, settings.lockShowDate) {
+        SwitchRow(Icons.Rounded.Lock, "Показывать дату", null, settings.lockShowDate) {
             update { s -> s.copy(lockShowDate = it) }
         }
-        SwitchRow(Icons.Rounded.Lock, "PIN unlock", "Require a 4-digit PIN", settings.lockPinEnabled) {
+        SwitchRow(Icons.Rounded.Lock, "PIN-код", "Запрашивать PIN из 4 цифр", settings.lockPinEnabled) {
             update { s -> s.copy(lockPinEnabled = it) }
         }
         if (settings.lockPinEnabled) {
-            SettingsRow(Icons.Rounded.Settings, "Change PIN", "••••", trailing = {
+            SettingsRow(Icons.Rounded.Settings, "Сменить PIN", "••••", trailing = {
                 Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
             }, onClick = onPin)
         }
         SwitchRow(
-            Icons.Rounded.Lock, "Lock on screen off",
-            "Overlay permission is required", settings.lockOverlay
+            Icons.Rounded.Lock, "Блокировка при выключении экрана",
+            "Разрешение поверх приложений не нужно", settings.lockOverlay
         ) { enabled ->
             update { s -> s.copy(lockOverlay = enabled) }
             if (enabled) {
@@ -512,9 +514,9 @@ private fun LockTab(
         }
     }
 
-    SettingsGroup("Clock face") {
+    SettingsGroup("Циферблат") {
         Text(
-            "30 styles — ${settings.lockClock.label}",
+            "30 стилей — ${settings.lockClock.label}",
             color = p.text, fontSize = 13.sp, fontWeight = FontWeight.Medium
         )
         Box(
@@ -534,10 +536,10 @@ private fun LockTab(
                 compact = true
             )
         }
-        TextButton(onClick = onClockPicker) { Text("Browse all 30 clock styles", color = p.accent) }
+        TextButton(onClick = onClockPicker) { Text("Все 30 стилей часов", color = p.accent) }
     }
 
-    SettingsGroup("Lock widgets") {
+    SettingsGroup("Виджеты локскрина") {
         SelectChips(
             items = LockWidget.entries,
             isSelected = { it in settings.lockWidgets },
@@ -547,7 +549,7 @@ private fun LockTab(
                 s.copy(lockWidgets = if (widget in s.lockWidgets) s.lockWidgets - widget else s.lockWidgets + widget)
             }
         }
-        Text("Notes and timers work directly on the lock screen. Music controls send media keys.", color = p.muted, fontSize = 10.sp)
+        Text("Заметки и таймер работают прямо на локскрине. Музыка управляется системными клавишами.", color = p.muted, fontSize = 10.sp)
     }
 }
 
@@ -559,20 +561,20 @@ private fun PanelTab(
     update: ((LauncherSettings) -> LauncherSettings) -> Unit
 ) {
     val p = LocalMetro.current
-    SettingsGroup("Sliders") {
-        SwitchRow(Icons.Rounded.Settings, "Brightness slider", "Changes this screen", settings.panelShowBrightness) {
+    SettingsGroup("Ползунки") {
+        SwitchRow(Icons.Rounded.Settings, "Ползунок яркости", "Меняет этот экран", settings.panelShowBrightness) {
             update { s -> s.copy(panelShowBrightness = it) }
         }
-        SwitchRow(Icons.Rounded.Settings, "Volume slider", "Media volume", settings.panelShowVolume) {
+        SwitchRow(Icons.Rounded.Settings, "Ползунок громкости", "Громкость", settings.panelShowVolume) {
             update { s -> s.copy(panelShowVolume = it) }
         }
         SliderRow(
-            Icons.Rounded.GridView, "Tiles per row", (settings.panelColumns - 2) / 3f,
+            Icons.Rounded.GridView, "Плиток в ряд", (settings.panelColumns - 2) / 3f,
             "${settings.panelColumns}", range = 0f..1f
         ) { update { s -> s.copy(panelColumns = (2 + it * 3).roundToInt().coerceIn(2, 5)) } }
     }
 
-    SettingsGroup("Quick tiles") {
+    SettingsGroup("Плитки") {
         SelectChips(
             items = QuickToggle.entries,
             isSelected = { it in settings.panelToggles },
@@ -582,10 +584,10 @@ private fun PanelTab(
                 s.copy(panelToggles = if (toggle in s.panelToggles) s.panelToggles - toggle else s.panelToggles + toggle)
             }
         }
-        Text("Wi-Fi, Bluetooth, hotspot and other secure panels open Android settings. Torch, silent mode and rotation switch directly.", color = p.muted, fontSize = 10.sp)
+        Text("Wi-Fi, Bluetooth и другие защищённые функции открывают настройки Android. Фонарик, тишина и поворот работают сразу.", color = p.muted, fontSize = 10.sp)
     }
 
-    SettingsGroup("Panel widgets") {
+    SettingsGroup("Виджеты панели") {
         SelectChips(
             items = PanelWidget.entries,
             isSelected = { it in settings.panelWidgets },
@@ -595,16 +597,16 @@ private fun PanelTab(
                 s.copy(panelWidgets = if (widget in s.panelWidgets) s.panelWidgets - widget else s.panelWidgets + widget)
             }
         }
-        SwitchRow(Icons.Rounded.Star, "Reaction game", "Small break-time game", settings.panelGame) {
+        SwitchRow(Icons.Rounded.Star, "Игра на реакцию", "Мини-игра на перерыве", settings.panelGame) {
             update { s -> s.copy(panelGame = it) }
         }
         if (settings.panelGame) {
             SettingsRow(
-                Icons.Rounded.Star, "Best reaction",
-                if (settings.panelGameHighScore == 0) "Not played yet" else "${settings.panelGameHighScore} ms",
+                Icons.Rounded.Star, "Лучшая реакция",
+                if (settings.panelGameHighScore == 0) "Ещё не играли" else "${settings.panelGameHighScore} мс",
                 trailing = {
                     if (settings.panelGameHighScore > 0) {
-                        TextButton(onClick = { update { s -> s.copy(panelGameHighScore = 0) } }) { Text("Reset") }
+                        TextButton(onClick = { update { s -> s.copy(panelGameHighScore = 0) } }) { Text("Сброс") }
                     }
                 }
             )
@@ -619,62 +621,63 @@ private fun SystemTab(
     settings: LauncherSettings,
     update: ((LauncherSettings) -> LauncherSettings) -> Unit,
     onReset: () -> Unit,
-    onCity: () -> Unit
+    onCity: () -> Unit,
+    onSetup: () -> Unit
 ) {
     val p = LocalMetro.current
     val context = LocalContext.current
 
-    SettingsGroup("Gestures") {
-        SwitchRow(Icons.Rounded.Lock, "Double tap to lock", "Double tap empty home space", settings.doubleTapLock) {
+    SettingsGroup("Жесты") {
+        SwitchRow(Icons.Rounded.Lock, "Двойное касание — блокировка", "Двойное касание по пустому месту", settings.doubleTapLock) {
             update { s -> s.copy(doubleTapLock = it) }
         }
-        SwitchRow(Icons.Rounded.Settings, "Swipe down", "Open control center", settings.swipeDownPanel) {
+        SwitchRow(Icons.Rounded.Settings, "Свайп вниз", "Открыть панель управления", settings.swipeDownPanel) {
             update { s -> s.copy(swipeDownPanel = it) }
         }
-        SwitchRow(Icons.Rounded.Apps, "Swipe up", "Open the app drawer", settings.swipeUpDrawer) {
+        SwitchRow(Icons.Rounded.Apps, "Свайп вверх", "Открыть меню приложений", settings.swipeUpDrawer) {
             update { s -> s.copy(swipeUpDrawer = it) }
         }
     }
 
-    SettingsGroup("Permissions and access") {
+    SettingsGroup("Разрешения") {
+        val setup = readSetupStatus(context)
         SettingsRow(
-            Icons.Rounded.Settings, "Default launcher", "Press Home and choose MetroUI", trailing = {
+            Icons.Rounded.Settings, "Разрешения и доступ",
+            "Выдано ${setup.grantedCount} из 5", trailing = {
+                Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
+            }, onClick = onSetup
+        )
+        SettingsRow(
+            Icons.Rounded.Settings, "Главный экран", "Кнопка «Домой» и лаунчер по умолчанию", trailing = {
                 Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
             }, onClick = { SystemActions.openDefaultLauncher(context) }
         )
         SettingsRow(
-            Icons.Rounded.Notifications, "Notification access", "Show real notifications on the lock screen", trailing = {
+            Icons.Rounded.Notifications, "Доступ к уведомлениям", "Уведомления на экране блокировки", trailing = {
                 Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
             }, onClick = { SystemActions.openNotificationAccess(context) }
         )
         SettingsRow(
-            Icons.Rounded.GridView, "Usage access", "Reserved for recent apps", trailing = {
+            Icons.Rounded.Settings, "Изменение системных настроек", "Нужно для плитки поворота", trailing = {
+                Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
+            }, onClick = { SystemActions.openWriteSettings(context) }
+        )
+        SettingsRow(
+            Icons.Rounded.GridView, "Доступ к использованию", "Для списка недавних приложений", trailing = {
                 Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
             }, onClick = { SystemActions.openUsageAccess(context) }
         )
-        SettingsRow(
-            Icons.Rounded.Star, "Display over other apps", "Required for lock on screen off", trailing = {
-                Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
-            }, onClick = { SystemActions.openOverlay(context) }
-        )
-        SettingsRow(
-            Icons.Rounded.Settings, "Change system settings", "Needed for rotation tile", trailing = {
-                Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
-            }, onClick = {
-                SystemActions.open(context, Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:${context.packageName}"))
-            }
-        )
     }
 
-    SettingsGroup("Details") {
-        SettingsRow(Icons.Rounded.Star, "Weather city", settings.weatherCity, trailing = {
+    SettingsGroup("О приложении") {
+        SettingsRow(Icons.Rounded.Star, "Город для погоды", settings.weatherCity, trailing = {
             Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
         }, onClick = onCity)
-        SettingsRow(Icons.Rounded.Info, "Version", "MetroUI 1.0.2", trailing = {
-            Text("Build 1", color = p.muted, fontSize = 10.sp)
+        SettingsRow(Icons.Rounded.Info, "Версия", "MetroUI 1.0.3", trailing = {
+            Text("Сборка 4", color = p.muted, fontSize = 10.sp)
         })
         SettingsRow(
-            Icons.Rounded.Apps, "GitHub repository", "1metroharta/metroUI", trailing = {
+            Icons.Rounded.Apps, "Репозиторий GitHub", "1metroharta/metroUI", trailing = {
                 Icon(Icons.Rounded.ChevronRight, null, tint = p.muted)
             }, onClick = {
                 runCatching {
@@ -687,11 +690,11 @@ private fun SystemTab(
         )
     }
 
-    SettingsGroup("Reset") {
-        SettingsRow(Icons.Rounded.Delete, "Reset all settings", "Return to default style and layout", trailing = {
+    SettingsGroup("Сброс") {
+        SettingsRow(Icons.Rounded.Delete, "Сбросить настройки", "Вернуть стиль по умолчанию", trailing = {
             Icon(Icons.Rounded.Refresh, null, tint = p.muted)
         }, onClick = onReset)
-        Text("Weather and step widgets are visual demos. Connect a source to make them live.", color = p.muted, fontSize = 10.sp)
+        Text("Виджеты погоды и шагов — демонстрационные.", color = p.muted, fontSize = 10.sp)
     }
 }
 
@@ -750,8 +753,8 @@ fun ClockPickerDialog(
             ) {
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Clock faces", color = p.text, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                        Text("30 styles for the lock screen", color = p.muted, fontSize = 10.sp)
+                        Text("Часы", color = p.text, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                        Text("30 стилей для локскрина", color = p.muted, fontSize = 10.sp)
                     }
                     GlassIconButton(Icons.Rounded.Close, onClose, 38.dp)
                 }
@@ -828,7 +831,7 @@ private fun AppPickerDialog(
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
-                        placeholder = { Text("Search apps") },
+                        placeholder = { Text("Поиск приложений") },
                         leadingIcon = { Icon(Icons.Rounded.Search, null) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
@@ -858,8 +861,8 @@ private fun AppPickerDialog(
                         }
                     }
                     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
-                        TextButton(onClick = onClose) { Text("Cancel") }
-                        TextButton(onClick = { onDone(chosen) }) { Text("Done") }
+                        TextButton(onClick = onClose) { Text("Отмена") }
+                        TextButton(onClick = { onDone(chosen) }) { Text("Готово") }
                     }
                 }
             }
@@ -891,7 +894,7 @@ private fun TextInputDialog(
                 modifier = Modifier.fillMaxWidth()
             )
         },
-        confirmButton = { TextButton(onClick = { onSave(value) }) { Text("Save") } },
-        dismissButton = { TextButton(onClick = onClose) { Text("Cancel") } }
+        confirmButton = { TextButton(onClick = { onSave(value) }) { Text("Сохранить") } },
+        dismissButton = { TextButton(onClick = onClose) { Text("Отмена") } }
     )
 }

@@ -120,8 +120,8 @@ fun LockScreen(
                 ) { Icon(Icons.Rounded.Lock, null, tint = p.text, modifier = Modifier.size(16.dp)) }
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Locked", color = p.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                    Text("MetroUI lock screen", color = p.muted, fontSize = 9.sp)
+                    Text("Заблокировано", color = p.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Экран блокировки MetroUI", color = p.muted, fontSize = 9.sp)
                 }
                 Text("${battery.level}%", color = p.muted, fontSize = 11.sp)
             }
@@ -170,8 +170,8 @@ fun LockScreen(
                             Icon(Icons.Rounded.Notifications, null, tint = p.accent, modifier = Modifier.size(17.dp))
                             Spacer(Modifier.width(8.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("Show real notifications", color = p.text, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                                Text("Tap to grant notification access", color = p.muted, fontSize = 10.sp)
+                                Text("Показывать уведомления", color = p.text, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Text("Нажмите, чтобы дать доступ к уведомлениям", color = p.muted, fontSize = 10.sp)
                             }
                         }
                     }
@@ -184,7 +184,7 @@ fun LockScreen(
                             })
                         }
                         if (visible.isEmpty()) {
-                            Text("No notifications", color = p.muted, fontSize = 10.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+                            Text("Нет уведомлений", color = p.muted, fontSize = 10.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
                         }
                     }
                 }
@@ -222,7 +222,7 @@ fun LockScreen(
             Spacer(Modifier.height(14.dp))
 
             if (settings.lockPinEnabled) {
-                Text("Enter PIN", color = p.text, fontSize = 12.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+                Text("Введите PIN", color = p.text, fontSize = 12.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
                 Row(
                     Modifier.padding(vertical = 10.dp).align(Alignment.CenterHorizontally),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -238,7 +238,7 @@ fun LockScreen(
                 }
                 if (pinError) {
                     Text(
-                        "Wrong PIN, try again",
+                        "Неверный PIN, попробуйте снова",
                         color = Color(0xFFFB7185),
                         fontSize = 10.sp,
                         modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -314,8 +314,8 @@ fun LockScreen(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.weight(1f)) {
-                                Text("Swipe up to unlock", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                                Text(if (preview) "Lock screen preview" else "Tap or swipe up", color = p.muted, fontSize = 10.sp)
+                                Text("Свайп вверх, чтобы разблокировать", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                                Text(if (preview) "Просмотр экрана блокировки" else "Коснитесь или свайпните вверх", color = p.muted, fontSize = 10.sp)
                             }
                             Box(
                                 Modifier.size(36.dp).clip(CircleShape)

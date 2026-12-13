@@ -114,7 +114,7 @@ fun ControlCenter(
     var silent by remember { mutableStateOf(SystemActions.isSilent(context)) }
     var rotate by remember { mutableStateOf(SystemActions.isAutoRotate(context)) }
     var now by remember { mutableStateOf(LocalTime.now()) }
-    LaunchedEffect(Unit) { while (true) { now = LocalTime.now(); delay(10_000) } }
+    LaunchedEffect(Unit) { while (true) { now = LocalTime.now(); delay(30_000) } }
 
     fun active(toggle: QuickToggle): Boolean = when (toggle) {
         QuickToggle.FLASHLIGHT -> torch
@@ -179,7 +179,7 @@ fun ControlCenter(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.LightMode, null, tint = p.accent, modifier = Modifier.size(17.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Brightness", color = p.text, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                            Text("Яркость", color = p.text, fontSize = 12.sp, modifier = Modifier.weight(1f))
                             Text("${(brightness * 100).toInt()}%", color = p.muted, fontSize = 10.sp)
                         }
                         Slider(
@@ -199,7 +199,7 @@ fun ControlCenter(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.VolumeUp, null, tint = p.accent, modifier = Modifier.size(17.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Media volume", color = p.text, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                            Text("Громкость", color = p.text, fontSize = 12.sp, modifier = Modifier.weight(1f))
                             Text("${(volume * 100).toInt()}%", color = p.muted, fontSize = 10.sp)
                         }
                         Slider(
@@ -212,13 +212,13 @@ fun ControlCenter(
                             )
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 2.dp)) {
-                            PanelPill("Silent", silent, Icons.Rounded.DarkMode) {
+                            PanelPill("Тишина", silent, Icons.Rounded.DarkMode) {
                                 silent = SystemActions.setSilent(context, !silent)
                             }
-                            PanelPill("Ring", !silent, Icons.Rounded.VolumeUp) {
+                            PanelPill("Звонок", !silent, Icons.Rounded.VolumeUp) {
                                 silent = !SystemActions.setSilent(context, false)
                             }
-                            PanelPill("Rotate", rotate, Icons.Rounded.LightMode) {
+                            PanelPill("Поворот", rotate, Icons.Rounded.LightMode) {
                                 rotate = SystemActions.setAutoRotate(context, !rotate)
                                 rotate = SystemActions.isAutoRotate(context)
                             }
@@ -274,7 +274,7 @@ fun ControlCenter(
 
             if (settings.panelWidgets.isNotEmpty()) {
                 Text(
-                    "WIDGETS", color = p.muted, fontSize = 9.sp, letterSpacing = 1.6.sp,
+                    "ВИДЖЕТЫ", color = p.muted, fontSize = 9.sp, letterSpacing = 1.6.sp,
                     modifier = Modifier.padding(top = 18.dp, bottom = 8.dp)
                 )
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 8.dp)) {
@@ -288,7 +288,7 @@ fun ControlCenter(
 
             if (settings.panelGame) {
                 Text(
-                    "BREAK TIME", color = p.muted, fontSize = 9.sp, letterSpacing = 1.6.sp,
+                    "ПЕРЕРЫВ", color = p.muted, fontSize = 9.sp, letterSpacing = 1.6.sp,
                     modifier = Modifier.padding(top = 18.dp, bottom = 8.dp)
                 )
                 ReactionGame(
@@ -302,11 +302,11 @@ fun ControlCenter(
                 Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                QuickLink(Icons.Rounded.Palette, "Design", Modifier.weight(1f)) { onOpenSettings() }
-                QuickLink(Icons.Rounded.Wallpaper, "Wallpaper", Modifier.weight(1f)) { SystemActions.openWallpaper(context) }
-                QuickLink(Icons.Rounded.Lock, "Lock", Modifier.weight(1f)) { onOpenLock() }
+                QuickLink(Icons.Rounded.Palette, "Дизайн", Modifier.weight(1f)) { onOpenSettings() }
+                QuickLink(Icons.Rounded.Wallpaper, "Обои", Modifier.weight(1f)) { SystemActions.openWallpaper(context) }
+                QuickLink(Icons.Rounded.Lock, "Локскрин", Modifier.weight(1f)) { onOpenLock() }
             }
-            GradientButton("Customize control center", modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp), onClick = onOpenSettings)
+            GradientButton("Настроить панель", modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp), onClick = onOpenSettings)
         }
     }
 }

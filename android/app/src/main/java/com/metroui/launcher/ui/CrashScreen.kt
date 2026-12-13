@@ -43,9 +43,9 @@ fun CrashScreen(
     var copied by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(Color(0xFF0B0814))) {
         Column(Modifier.fillMaxSize().padding(20.dp)) {
-            Text("MetroUI stopped", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text("MetroUI остановлен", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Text(
-                "The app closed because of an error. The details are below. Send a photo of this screen or tap Copy.",
+                "Приложение закрылось из-за ошибки. Подробности ниже. Пришлите фото этого экрана или нажмите «Копировать».",
                 color = Color.White.copy(alpha = 0.7f),
                 fontSize = 13.sp,
                 modifier = Modifier.padding(top = 6.dp, bottom = 12.dp)
@@ -70,22 +70,22 @@ fun CrashScreen(
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 CrashButton(
-                    "Copy",
+                    "Копировать",
                     Modifier.weight(1f),
                     Color(0xFF8B5CF6)
                 ) {
                     copy(context, report)
                     copied = true
                 }
-                CrashButton("Try again", Modifier.weight(1f), Color(0xFF22D3EE)) {
+                CrashButton("Попробовать снова", Modifier.weight(1f), Color(0xFF22D3EE)) {
                     onRetry()
                 }
-                CrashButton("Clear", Modifier.weight(1f), Color.White.copy(alpha = 0.14f)) {
+                CrashButton("Очистить", Modifier.weight(1f), Color.White.copy(alpha = 0.14f)) {
                     onForget()
                 }
             }
             if (copied) {
-                Text("Copied", color = Color(0xFF34D399), fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
+                Text("Скопировано", color = Color(0xFF34D399), fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
             }
         }
     }
@@ -108,6 +108,6 @@ private fun CrashButton(text: String, modifier: Modifier, color: Color, onClick:
 private fun copy(context: Context, text: String) {
     runCatching {
         val manager = context.getSystemService(ClipboardManager::class.java)
-        manager.setPrimaryClip(ClipData.newPlainText("MetroUI crash", text))
+        manager.setPrimaryClip(ClipData.newPlainText("Ошибка MetroUI", text))
     }
 }

@@ -56,38 +56,38 @@ private data class WallpaperColors(val base: Color, val blobs: List<Color>)
 
 private fun colorsFor(style: WallpaperStyle): WallpaperColors = when (style) {
     WallpaperStyle.AURORA -> WallpaperColors(
-        Color(0xFF07050F),
-        listOf(Color(0xFF7C3AED), Color(0xFF22D3EE), Color(0xFFF472B6), Color(0xFF312E81))
+        Color(0xFF0D1114),
+        listOf(Color(0xFF0F766E), Color(0xFF1E3A5F), Color(0xFF14B8A6), Color(0xFF20242A))
     )
     WallpaperStyle.SUNSET -> WallpaperColors(
-        Color(0xFF180A18),
-        listOf(Color(0xFFFB7185), Color(0xFFF59E0B), Color(0xFF8B5CF6), Color(0xFF7C2D12))
+        Color(0xFF151210),
+        listOf(Color(0xFFEA8C55), Color(0xFFF2C078), Color(0xFF8C5E4A), Color(0xFF2A211C))
     )
     WallpaperStyle.MIDNIGHT -> WallpaperColors(
-        Color(0xFF04060E),
-        listOf(Color(0xFF1D4ED8), Color(0xFF0EA5E9), Color(0xFF312E81), Color(0xFF020617))
+        Color(0xFF06090F),
+        listOf(Color(0xFF1D4ED8), Color(0xFF0E7490), Color(0xFF1E293B), Color(0xFF020617))
     )
     WallpaperStyle.OCEAN -> WallpaperColors(
-        Color(0xFF02141C),
-        listOf(Color(0xFF06B6D4), Color(0xFF3B82F6), Color(0xFF10B981), Color(0xFF083344))
+        Color(0xFF04141A),
+        listOf(Color(0xFF0891B2), Color(0xFF2563EB), Color(0xFF0D9488), Color(0xFF083344))
     )
     WallpaperStyle.MINT -> WallpaperColors(
-        Color(0xFF03140E),
-        listOf(Color(0xFF34D399), Color(0xFF22D3EE), Color(0xFFA3E635), Color(0xFF064E3B))
+        Color(0xFF06140F),
+        listOf(Color(0xFF10B981), Color(0xFF14B8A6), Color(0xFF65A30D), Color(0xFF064E3B))
     )
     WallpaperStyle.ROSE -> WallpaperColors(
-        Color(0xFF16060F),
-        listOf(Color(0xFFFB7185), Color(0xFFE879F9), Color(0xFFF59E0B), Color(0xFF4C0519))
+        Color(0xFF150D10),
+        listOf(Color(0xFFE07A8B), Color(0xFFD9A066), Color(0xFF9F6474), Color(0xFF3F2129))
     )
     WallpaperStyle.MONO -> WallpaperColors(
-        Color(0xFF08080B),
-        listOf(Color(0xFF3F3F46), Color(0xFF71717A), Color(0xFFA1A1AA), Color(0xFF18181B))
+        Color(0xFF0A0B0C),
+        listOf(Color(0xFF3F4247), Color(0xFF6B7075), Color(0xFF9AA0A6), Color(0xFF15171A))
     )
     WallpaperStyle.BOKEH -> WallpaperColors(
-        Color(0xFF0A0714),
-        listOf(Color(0xFF8B5CF6), Color(0xFF22D3EE), Color(0xFFF472B6), Color(0xFFA3E635))
+        Color(0xFF0B0F12),
+        listOf(Color(0xFF0F766E), Color(0xFF2563EB), Color(0xFF94A3B8), Color(0xFF1F2937))
     )
-    WallpaperStyle.SYSTEM -> WallpaperColors(Color(0xFF0A0714), emptyList())
+    WallpaperStyle.SYSTEM -> WallpaperColors(Color(0xFF101315), emptyList())
 }
 
 @Composable
@@ -99,20 +99,21 @@ fun Wallpaper(
     val palette = LocalMetro.current
     val colors = colorsFor(settings.wallpaper)
     val blur = (settings.wallpaperBlur * 42f).dp
+    val blurModifier = if (settings.wallpaperBlur > 0.01f) Modifier.blur(blur) else Modifier
     Box(modifier.fillMaxSize().background(colors.base)) {
         if (settings.wallpaper == WallpaperStyle.SYSTEM && systemWallpaper != null) {
             Image(
                 bitmap = systemWallpaper,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().blur(blur)
+                modifier = Modifier.fillMaxSize().then(blurModifier)
             )
         } else {
-            Canvas(modifier = Modifier.fillMaxSize().blur(blur)) {
+            Canvas(modifier = Modifier.fillMaxSize().then(blurModifier)) {
                 val w = size.width
                 val h = size.height
                 val r = maxOf(w, h)
-                val blobs = colors.blobs.ifEmpty { listOf(Color(0xFF312E81), Color(0xFF0EA5E9), Color(0xFF701A75)) }
+                val blobs = colors.blobs.ifEmpty { listOf(Color(0xFF1E293B), Color(0xFF0E7490), Color(0xFF334155)) }
                 blobs.forEachIndexed { i, color ->
                     val fraction = i / blobs.size.toFloat()
                     val center = when (i % 4) {
@@ -231,7 +232,7 @@ fun WallpaperThumb(
             .clickable { onClick() }
     ) {
         Canvas(Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp))) {
-            val blobs = colors.blobs.ifEmpty { listOf(Color(0xFF312E81), Color(0xFF0EA5E9), Color(0xFF701A75)) }
+            val blobs = colors.blobs.ifEmpty { listOf(Color(0xFF1E293B), Color(0xFF0E7490), Color(0xFF334155)) }
             blobs.forEachIndexed { index, color ->
                 val center = when (index % 4) {
                     0 -> Offset(size.width * 0.2f, size.height * 0.15f)
@@ -247,7 +248,7 @@ fun WallpaperThumb(
             }
         }
         if (style == WallpaperStyle.SYSTEM) {
-            Text("SYS", color = Color.White, fontSize = 9.sp, modifier = Modifier.align(Alignment.Center))
+            Text("СИС", color = Color.White, fontSize = 9.sp, modifier = Modifier.align(Alignment.Center))
         }
         if (selected) {
             Box(

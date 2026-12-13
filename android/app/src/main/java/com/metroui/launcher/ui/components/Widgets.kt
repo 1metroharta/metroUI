@@ -114,17 +114,17 @@ fun WeatherWidget(city: String, modifier: Modifier = Modifier, wide: Boolean = f
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text("$temp°", color = p.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
-                Text(city.ifBlank { "Weather" }, color = p.muted, fontSize = 11.sp, maxLines = 1)
+                Text(city.ifBlank { "Погода" }, color = p.muted, fontSize = 11.sp, maxLines = 1)
             }
             if (wide) {
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("Clear", color = p.text, fontSize = 12.sp)
-                    Text("H 24° · L 15°", color = p.muted, fontSize = 10.sp)
+                    Text("Очистить", color = p.text, fontSize = 12.sp)
+                    Text("Д 24° · Н 15°", color = p.muted, fontSize = 10.sp)
                 }
             }
         }
         Text(
-            "Demo weather · connect a source in settings",
+            "Демо-погода · источник в настройках",
             color = p.muted.copy(alpha = 0.7f),
             fontSize = 8.sp,
             modifier = Modifier.padding(top = 8.dp)
@@ -176,8 +176,8 @@ fun MusicWidget(modifier: Modifier = Modifier, compact: Boolean = false) {
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Media controls", color = p.text, fontSize = if (compact) 12.sp else 14.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Current audio session", color = p.muted, fontSize = 10.sp)
+                    Text("Управление медиа", color = p.text, fontSize = if (compact) 12.sp else 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Текущая сессия", color = p.muted, fontSize = 10.sp)
                 }
                 Icon(Icons.Rounded.VolumeUp, null, tint = p.muted, modifier = Modifier.size(16.dp))
             }
@@ -277,9 +277,9 @@ fun BatteryWidget(settings: LauncherSettings, modifier: Modifier = Modifier) {
             }
             Spacer(Modifier.width(10.dp))
             Column {
-                Text(if (battery.charging) "Charging" else "Battery", color = p.muted, fontSize = 10.sp)
+                Text(if (battery.charging) "Зарядка" else "Батарея", color = p.muted, fontSize = 10.sp)
                 Text(
-                    if (settings.showBatteryPercent) "${battery.level}%" else if (battery.charging) "Plugged in" else "On battery",
+                    if (settings.showBatteryPercent) "${battery.level}%" else if (battery.charging) "На зарядке" else "От батареи",
                     color = p.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold
                 )
             }
@@ -309,7 +309,7 @@ fun CalendarWidget(modifier: Modifier = Modifier, compact: Boolean = false) {
                     color = p.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )
-                Text("Today ${today.dayOfMonth}", color = p.accent, fontSize = 10.sp)
+                Text("Сегодня ${today.dayOfMonth}", color = p.accent, fontSize = 10.sp)
             }
             Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 listOf("M", "T", "W", "T", "F", "S", "S").forEach {
@@ -360,11 +360,11 @@ fun NotesWidget(
     GlassCard(modifier, corner = 22.dp, contentPadding = 14.dp, onClick = onEdit) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Notes", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text("Заметки", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 Icon(Icons.Rounded.Edit, null, tint = p.accent, modifier = Modifier.size(15.dp))
             }
             Text(
-                text.ifBlank { "Tap to write a quick note" },
+                text.ifBlank { "Нажмите, чтобы записать заметку" },
                 color = if (text.isBlank()) p.muted else p.text.copy(alpha = 0.85f),
                 fontSize = 11.sp,
                 lineHeight = 15.sp,
@@ -379,12 +379,12 @@ fun NotesWidget(
 /* --------------------------------- Quote --------------------------------- */
 
 val quotes = listOf(
-    "Simplicity is the ultimate sophistication." to "Leonardo da Vinci",
-    "Make it work, make it right, make it fast." to "Kent Beck",
-    "The details are not the details. They make the design." to "Charles Eames",
-    "What we think, we become." to "Buddha",
-    "Design is intelligence made visible." to "Alina Wheeler",
-    "Stay hungry, stay foolish." to "Steve Jobs"
+    "Простота — высшая изощрённость." to "Леонардо да Винчи",
+    "Пусть работает, потом правильно, потом быстро." to "Kent Beck",
+    "Детали — это и есть дизайн." to "Charles Eames",
+    "Мы становимся тем, о чём думаем." to "Будда",
+    "Дизайн — это видимый интеллект." to "Alina Wheeler",
+    "Оставайтесь голодными, оставайтесь безрассудными." to "Steve Jobs"
 )
 
 @Composable
@@ -393,7 +393,7 @@ fun QuoteWidget(index: Int, modifier: Modifier = Modifier) {
     val quote = quotes[index.coerceIn(0, quotes.lastIndex)]
     GlassCard(modifier, corner = 22.dp, contentPadding = 14.dp) {
         Column {
-            Text("Daily quote", color = p.accent, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("Цитата дня", color = p.accent, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             Text("\u201C${quote.first}\u201D", color = p.text, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 6.dp))
             Text("— ${quote.second}", color = p.muted, fontSize = 10.sp, modifier = Modifier.padding(top = 4.dp))
         }
@@ -459,8 +459,8 @@ fun TimerWidget(modifier: Modifier = Modifier, compact: Boolean = false) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Timer, null, tint = p.accent, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Timer", color = p.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                if (!compact) Text("${total / 60} min", color = p.muted, fontSize = 10.sp)
+                Text("Таймер", color = p.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                if (!compact) Text("${total / 60} мин", color = p.muted, fontSize = 10.sp)
             }
             Text(
                 "%02d:%02d".format(left / 60, left % 60),
@@ -476,7 +476,7 @@ fun TimerWidget(modifier: Modifier = Modifier, compact: Boolean = false) {
                         if (left == 0) left = total
                         running = !running
                     }.padding(horizontal = 14.dp, vertical = 6.dp)
-                ) { Text(if (running) "Pause" else "Start", color = p.onAccent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) }
+                ) { Text(if (running) "Пауза" else "Старт", color = p.onAccent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) }
                 Box(
                     Modifier.clip(CircleShape).background(p.glass).clickable {
                         running = false; total = (total + 300) % (30 * 60 + 1); if (total < 300) total = 300; left = total
@@ -555,8 +555,8 @@ fun ReactionGame(
     GlassCard(modifier, corner = 24.dp, contentPadding = 14.dp) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Reaction game", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                Text("Best ${if (best == 0) "—" else "$best ms"}", color = p.muted, fontSize = 10.sp)
+                Text("Игра на реакцию", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text("Лучший ${if (best == 0) "—" else "$best мс"}", color = p.muted, fontSize = 10.sp)
             }
             Box(
                 Modifier.fillMaxWidth().height(150.dp).padding(top = 10.dp).clip(RoundedCornerShape(18.dp))
@@ -604,15 +604,15 @@ fun ReactionGame(
                                 .background(p.accent)
                         )
                     }
-                    Text("Tap the dot", color = p.muted, fontSize = 10.sp, modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp))
+                    Text("Нажмите на точку", color = p.muted, fontSize = 10.sp, modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp))
                 } else {
                     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                         Text(
-                            lastMs?.let { "$it ms" } ?: "Tap to start",
+                            lastMs?.let { "$it мс" } ?: "Нажмите, чтобы начать",
                             color = p.text, fontSize = 26.sp, fontWeight = FontWeight.Light
                         )
                         Text(
-                            lastMs?.let { "Tap to try again" } ?: "Measure your reaction",
+                            lastMs?.let { "Нажмите, чтобы повторить" } ?: "Проверьте реакцию",
                             color = p.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp)
                         )
                     }
@@ -622,8 +622,8 @@ fun ReactionGame(
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
                     Icon(Icons.Rounded.Bolt, null, tint = p.accent, modifier = Modifier.size(14.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Last ${lastMs} ms · best $best ms", color = p.muted, fontSize = 10.sp, modifier = Modifier.weight(1f))
-                    Text("Reset", color = p.accent, fontSize = 10.sp, modifier = Modifier.clickable { lastMs = null; best = 0; onHighScore(0) })
+                    Text("Последний ${lastMs} мс · лучший $best мс", color = p.muted, fontSize = 10.sp, modifier = Modifier.weight(1f))
+                    Text("Сброс", color = p.accent, fontSize = 10.sp, modifier = Modifier.clickable { lastMs = null; best = 0; onHighScore(0) })
                 }
             }
         }
@@ -661,8 +661,8 @@ fun LockWidgetCard(widget: LockWidget, settings: LauncherSettings, onEditNotes: 
                 }
                 Spacer(Modifier.width(10.dp))
                 Column {
-                    Text("Steps", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Demo · sensor bridge needed", color = p.muted, fontSize = 9.sp)
+                    Text("Шаги", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Демо · нужен датчик", color = p.muted, fontSize = 9.sp)
                 }
             }
         }

@@ -36,7 +36,7 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <div class="pill"><span class="dot"></span> Новый лаунчер · версия 1.0</div>
+        <div class="pill"><span class="dot"></span> Новый лаунчер · версия 1.0.3</div>
         <h1>Твой Android.<br><span class="grad">Твой стиль.</span></h1>
         <p class="lead">MetroUI меняет главный экран, экран блокировки и панель управления. Стеклянные иконки, 30 вариантов часов, виджеты и полный контроль над дизайном.</p>
         <div class="hero-actions">
@@ -292,7 +292,7 @@
         <h2>Поставь MetroUI<br>за минуту.</h2>
         <p>Скачай APK, открой файл на телефоне и разреши установку. После установки нажми «Домой» и выбери MetroUI лаунчером по умолчанию.</p>
         <div class="download-actions">
-          <a class="btn btn-big" href="download/metroUI.apk" download>
+          <a class="btn btn-big" href="download/metroUI.apk" download data-download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Скачать metroUI.apk
           </a>
@@ -317,6 +317,21 @@
       <a href="#download">Скачать</a>
     </div>
   </footer>
+
+  <div class="modal" id="thanksModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
+      <div class="modal-check">✓</div>
+      <h3 id="thanksTitle">Спасибо за скачивание!</h3>
+      <p>Файл metroUI.apk скачивается. Откройте его и разрешите установку.</p>
+      <div class="modal-warn">
+        Для корректной работы, пожалуйста, выключите Play Защиту. Если Play Protect блокирует установку, нажмите «Подробнее» и «Установить всё равно».
+      </div>
+      <div class="modal-actions">
+        <a class="btn" href="https://support.google.com/googleplay/answer/2812853" target="_blank" rel="noopener">Как выключить Play Защиту</a>
+        <button class="modal-close" id="thanksClose">Закрыть</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

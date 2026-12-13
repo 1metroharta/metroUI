@@ -2,99 +2,99 @@ package com.metroui.launcher.data
 
 import androidx.compose.ui.graphics.Color
 
-enum class ThemeMode(val label: String) { DARK("Dark"), AMOLED("AMOLED"), LIGHT("Light"), AUTO("Auto") }
+enum class ThemeMode(val label: String) { DARK("Тёмная"), AMOLED("AMOLED"), LIGHT("Светлая"), AUTO("Авто") }
 
 enum class WallpaperStyle(val label: String) {
-    AURORA("Aurora"), SUNSET("Sunset"), MIDNIGHT("Midnight"), OCEAN("Ocean"),
-    MINT("Mint"), ROSE("Rose"), MONO("Mono"), BOKEH("Bokeh"), SYSTEM("System")
+    AURORA("Аврора"), SUNSET("Закат"), MIDNIGHT("Полночь"), OCEAN("Океан"),
+    MINT("Мята"), ROSE("Роза"), MONO("Моно"), BOKEH("Боке"), SYSTEM("Система")
 }
 
 enum class IconStyle(val label: String) {
-    ORIGINAL("Original"), GLASS("Glass"), GRADIENT("Gradient"), MONO("Mono"), NEON("Neon")
+    ORIGINAL("Оригинал"), GLASS("Glass"), GRADIENT("Градиент"), MONO("Моно"), NEON("Неон")
 }
 
 enum class IconShape(val label: String) {
-    SQUIRCLE("Squircle"), CIRCLE("Circle"), ROUNDED("Rounded"), SQUARE("Square")
+    SQUIRCLE("Скругление"), CIRCLE("Круг"), ROUNDED("Закруглённые"), SQUARE("Квадрат")
 }
 
-enum class SortMode(val label: String) { A_Z("A → Z"), Z_A("Z → A"), RECENT("Recent"), MOST_USED("Most used") }
+enum class SortMode(val label: String) { A_Z("А → Я"), Z_A("Я → А"), RECENT("Недавние"), MOST_USED("Частые") }
 
 enum class HomeWidget(val label: String) {
-    CLOCK("Clock"), WEATHER("Weather"), MUSIC("Music"), BATTERY("Battery"),
-    CALENDAR("Calendar"), NOTES("Notes"), TOGGLES("Quick toggles"), QUOTE("Daily quote")
+    CLOCK("Часы"), WEATHER("Погода"), MUSIC("Музыка"), BATTERY("Батарея"),
+    CALENDAR("Календарь"), NOTES("Заметки"), TOGGLES("Плитки"), QUOTE("Цитата дня")
 }
 
 enum class LockWidget(val label: String) {
-    MUSIC("Music"), WEATHER("Weather"), CALENDAR("Calendar"), BATTERY("Battery"),
-    NOTES("Notes"), STEPS("Steps"), TIMER("Timer"), QUOTE("Quote")
+    MUSIC("Музыка"), WEATHER("Погода"), CALENDAR("Календарь"), BATTERY("Батарея"),
+    NOTES("Заметки"), STEPS("Шаги"), TIMER("Таймер"), QUOTE("Цитата")
 }
 
 enum class PanelWidget(val label: String) {
-    MUSIC("Music"), NOTES("Notes"), TIMER("Timer"), CALENDAR("Calendar"), BATTERY("Battery")
+    MUSIC("Музыка"), NOTES("Заметки"), TIMER("Таймер"), CALENDAR("Календарь"), BATTERY("Батарея")
 }
 
 enum class QuickToggle(val label: String) {
-    WIFI("Wi-Fi"), BLUETOOTH("Bluetooth"), FLASHLIGHT("Torch"), DND("Do not disturb"),
-    AIRPLANE("Airplane"), ROTATION("Rotation"), BATTERY_SAVER("Battery saver"),
-    LOCK("Lock screen"), HOTSPOT("Hotspot"), NFC("NFC"), CAST("Cast"),
-    SETTINGS("Settings"), WALLPAPER("Wallpaper"), THEME("Theme")
+    WIFI("Wi-Fi"), BLUETOOTH("Bluetooth"), FLASHLIGHT("Фонарик"), DND("Тишина"),
+    AIRPLANE("Авиарежим"), ROTATION("Поворот"), BATTERY_SAVER("Экономия"),
+    LOCK("Блокировка"), HOTSPOT("Точка доступа"), NFC("NFC"), CAST("Трансляция"),
+    SETTINGS("Настройки"), WALLPAPER("Обои"), THEME("Тема")
 }
 
 enum class ClockStyle(val label: String, val group: String) {
-    DIGITS("Bold digits", "Classic"),
-    GLASS("Glass panel", "Glass"),
-    NEON("Neon glow", "Bold"),
-    GRADIENT("Gradient", "Bold"),
-    OUTLINE("Outline", "Classic"),
-    SERIF("Serif", "Classic"),
-    MONO("Monospace", "Classic"),
-    STACKED("Stacked", "Layout"),
-    SPLIT("Split weight", "Layout"),
-    VERTICAL("Vertical", "Layout"),
-    DOTS("Dot matrix", "Retro"),
-    MINIMAL_ANALOG("Minimal analog", "Analog"),
-    GLASS_ANALOG("Glass analog", "Analog"),
-    FLIP("Flip cards", "Retro"),
-    PILL("Pill", "Glass"),
-    ACCENT_BAR("Accent bar", "Modern"),
-    SHADOW("Long shadow", "Bold"),
-    DOTTED("Dotted", "Modern"),
-    THIN("Ultra thin", "Minimal"),
-    WIDE("Wide tracking", "Minimal"),
-    BRACKETS("[ Brackets ]", "Modern"),
-    SIDEBAR("Side label", "Layout"),
-    RAINBOW("Rainbow", "Bold"),
-    GLITCH("Glitch", "Bold"),
-    NEUMORPH("Neumorph", "Glass"),
-    RETRO("Retro LCD", "Retro"),
-    COMPACT("Compact", "Minimal"),
-    HERO("Hero", "Bold"),
-    TICKER("Ticker", "Layout"),
-    ORBIT("Orbit analog", "Analog")
+    DIGITS("Крупные цифры", "Классика"),
+    GLASS("Стеклянная панель", "Glass"),
+    NEON("Неон", "Яркие"),
+    GRADIENT("Градиент", "Яркие"),
+    OUTLINE("Контур", "Классика"),
+    SERIF("С засечками", "Классика"),
+    MONO("Моноширинный", "Классика"),
+    STACKED("Стопка", "Раскладка"),
+    SPLIT("Разный вес", "Раскладка"),
+    VERTICAL("Вертикальные", "Раскладка"),
+    DOTS("Точки", "Ретро"),
+    MINIMAL_ANALOG("Минимальный аналог", "Аналог"),
+    GLASS_ANALOG("Стеклянный аналог", "Аналог"),
+    FLIP("Флип-карточки", "Ретро"),
+    PILL("Пилюля", "Glass"),
+    ACCENT_BAR("Полоса акцента", "Модерн"),
+    SHADOW("Длинная тень", "Яркие"),
+    DOTTED("Пунктир", "Модерн"),
+    THIN("Тонкие", "Минимал"),
+    WIDE("Широкий трекинг", "Минимал"),
+    BRACKETS("[ Скобки ]", "Модерн"),
+    SIDEBAR("Сбоку", "Раскладка"),
+    RAINBOW("Радуга", "Яркие"),
+    GLITCH("Глитч", "Яркие"),
+    NEUMORPH("Неуморф", "Glass"),
+    RETRO("Ретро LCD", "Ретро"),
+    COMPACT("Компактные", "Минимал"),
+    HERO("Герой", "Яркие"),
+    TICKER("Бегущая строка", "Раскладка"),
+    ORBIT("Орбита", "Аналог")
 }
 
 enum class StepSource { DEMO }
 
 val accentPresets: List<Pair<String, Long>> = listOf(
-    "Violet" to 0xFF8B5CF6,
-    "Cyan" to 0xFF22D3EE,
-    "Rose" to 0xFFFB7185,
-    "Lime" to 0xFFA3E635,
-    "Amber" to 0xFFFBBF24,
-    "Blue" to 0xFF60A5FA,
-    "Magenta" to 0xFFE879F9,
-    "Mint" to 0xFF34D399
+    "Бирюзовый" to 0xFF14B8A6,
+    "Синий" to 0xFF3B82F6,
+    "Графит" to 0xFF64748B,
+    "Зелёный" to 0xFF22C55E,
+    "Янтарный" to 0xFFF59E0B,
+    "Коралловый" to 0xFFF97362,
+    "Розовый" to 0xFFEC4899,
+    "Лавандовый" to 0xFF8B5CF6
 )
 
 fun Long.toColor(): Color = Color(this)
 
 data class LauncherSettings(
     val themeMode: ThemeMode = ThemeMode.DARK,
-    val accent: Long = 0xFF8B5CF6,
+    val accent: Long = 0xFF14B8A6,
     val wallpaper: WallpaperStyle = WallpaperStyle.AURORA,
     val useSystemWallpaper: Boolean = false,
-    val wallpaperDim: Float = 0.22f,
-    val wallpaperBlur: Float = 0.30f,
+    val wallpaperDim: Float = 0.28f,
+    val wallpaperBlur: Float = 0.22f,
     val glassTint: Float = 0.14f,
     val iconStyle: IconStyle = IconStyle.GLASS,
     val iconShape: IconShape = IconShape.SQUIRCLE,
@@ -150,7 +150,7 @@ data class LauncherSettings(
 
     val notesText: String = "",
     val quoteIndex: Int = 0,
-    val weatherCity: String = "Moscow",
+    val weatherCity: String = "Москва",
     val onboarded: Boolean = false
 )
 

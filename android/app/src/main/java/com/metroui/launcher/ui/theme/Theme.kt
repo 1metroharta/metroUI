@@ -37,8 +37,8 @@ val LocalMetro = staticCompositionLocalOf {
         glass = Color.White.copy(alpha = 0.12f),
         glassStrong = Color.White.copy(alpha = 0.22f),
         border = Color.White.copy(alpha = 0.18f),
-        accent = Color(0xFF8B5CF6),
-        accentSoft = Color(0xFF8B5CF6).copy(alpha = 0.22f),
+        accent = Color(0xFF14B8A6),
+        accentSoft = Color(0xFF14B8A6).copy(alpha = 0.22f),
         onAccent = Color.White,
         wallpaperVeil = Color.Transparent
     )
@@ -101,14 +101,14 @@ fun MetroTheme(settings: LauncherSettings, content: @Composable () -> Unit) {
     } else {
         MetroPalette(
             isDark = false,
-            text = Color(0xFF171226),
-            muted = Color(0xFF5B5668),
+            text = Color(0xFF1A1C1F),
+            muted = Color(0xFF5F6368),
             glass = Color.White.copy(alpha = (settings.glassTint + 0.45f).coerceAtMost(0.85f)),
             glassStrong = Color.White.copy(alpha = 0.82f),
             border = Color.Black.copy(alpha = 0.08f),
             accent = accent,
             accentSoft = accent.copy(alpha = 0.16f),
-            onAccent = if (accent.luminance() > 0.6f) Color(0xFF150F22) else Color.White,
+            onAccent = if (accent.luminance() > 0.6f) Color(0xFF14181C) else Color.White,
             wallpaperVeil = Color.White.copy(alpha = 0.52f)
         )
     }
@@ -118,11 +118,11 @@ fun MetroTheme(settings: LauncherSettings, content: @Composable () -> Unit) {
             onPrimary = palette.onAccent,
             secondary = accent,
             tertiary = accent,
-            background = if (settings.themeMode == ThemeMode.AMOLED) Color.Black else Color(0xFF0B0814),
+            background = if (settings.themeMode == ThemeMode.AMOLED) Color.Black else Color(0xFF0F1113),
             onBackground = palette.text,
-            surface = Color(0xFF141020),
+            surface = Color(0xFF17191C),
             onSurface = palette.text,
-            surfaceVariant = Color(0xFF231C36),
+            surfaceVariant = Color(0xFF24272B),
             onSurfaceVariant = palette.muted,
             outline = palette.border
         )
@@ -131,11 +131,11 @@ fun MetroTheme(settings: LauncherSettings, content: @Composable () -> Unit) {
             primary = accent,
             onPrimary = palette.onAccent,
             secondary = accent,
-            background = Color(0xFFF4F1FB),
+            background = Color(0xFFF4F5F6),
             onBackground = palette.text,
             surface = Color.White,
             onSurface = palette.text,
-            surfaceVariant = Color(0xFFEDE8F7),
+            surfaceVariant = Color(0xFFEBEDEF),
             onSurfaceVariant = palette.muted,
             outline = palette.border
         )

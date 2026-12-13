@@ -70,7 +70,8 @@ fun ClockFace(
         if (!preview) {
             while (true) {
                 value = LocalTime.now()
-                delay(if (showSeconds) 1000L else 4000L)
+                val period = if (showSeconds) 1_000L else 60_000L
+                delay((period - System.currentTimeMillis() % period).coerceAtLeast(150L))
             }
         }
     }
@@ -255,7 +256,7 @@ fun ClockFace(
 
             ClockStyle.SIDEBAR -> Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "LOCAL TIME",
+                    "МЕСТНОЕ ВРЕМЯ",
                     color = accent,
                     fontSize = small,
                     letterSpacing = 3.sp,

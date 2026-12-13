@@ -97,8 +97,8 @@ fun AppDrawer(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("All apps", color = p.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    Text("${visibleApps.size} apps installed", color = p.muted, fontSize = 11.sp)
+                    Text("Все приложения", color = p.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("${visibleApps.size} приложений", color = p.muted, fontSize = 11.sp)
                 }
                 GlassIconButton(Icons.Rounded.Settings, onOpenSettings, 38.dp)
                 Spacer(Modifier.width(8.dp))
@@ -111,7 +111,7 @@ fun AppDrawer(
                     Spacer(Modifier.width(8.dp))
                     Box(Modifier.weight(1f)) {
                         if (query.isEmpty()) {
-                            Text("Search apps", color = p.muted, fontSize = 14.sp)
+                            Text("Поиск приложений", color = p.muted, fontSize = 14.sp)
                         }
                         BasicTextField(
                             value = query,
@@ -125,7 +125,7 @@ fun AppDrawer(
                     }
                     if (query.isNotEmpty()) {
                         Text(
-                            "Clear",
+                            "Очистить",
                             color = p.accent,
                             fontSize = 11.sp,
                             modifier = Modifier.clickable { query = "" }.padding(4.dp)

@@ -20,7 +20,25 @@
     }
   };
   tick();
-  setInterval(tick, 15_000);
+  setInterval(tick, 30_000);
+
+  const modal = document.getElementById("thanksModal");
+  const closeModal = document.getElementById("thanksClose");
+  const hideModal = () => { if (modal) modal.hidden = true; };
+  document.querySelectorAll('a[href$="metroUI.apk"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (modal) modal.hidden = false;
+    });
+  });
+  if (closeModal) closeModal.addEventListener("click", hideModal);
+  if (modal) {
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) hideModal();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") hideModal();
+  });
 
   const chips = document.querySelectorAll("#clockChips button");
   const styleClasses = ["glass", "neon", "gradient", "outline", "serif", "mono", "flip", "rainbow", "retro", "hero", "thin", "digits"];

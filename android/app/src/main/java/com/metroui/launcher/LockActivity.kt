@@ -73,7 +73,7 @@ private fun NotesDialog(initial: String, onSave: (String) -> Unit) {
     var text by remember { mutableStateOf(initial) }
     AlertDialog(
         onDismissRequest = { onSave(text) },
-        title = { Text("Lock screen note") },
+        title = { Text("Заметка на экране блокировки") },
         text = {
             OutlinedTextField(
                 value = text,
@@ -82,7 +82,7 @@ private fun NotesDialog(initial: String, onSave: (String) -> Unit) {
                 modifier = Modifier.fillMaxWidth()
             )
         },
-        confirmButton = { TextButton(onClick = { onSave(text) }) { Text("Save") } },
-        dismissButton = { TextButton(onClick = { onSave(text) }) { Text("Close") } }
+        confirmButton = { TextButton(onClick = { onSave(text) }) { Text("Сохранить") } },
+        dismissButton = { TextButton(onClick = { onSave(text) }) { Text("Закрыть") } }
     )
 }

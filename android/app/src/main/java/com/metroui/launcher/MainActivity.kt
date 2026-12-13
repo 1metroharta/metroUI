@@ -48,7 +48,7 @@ import com.metroui.launcher.ui.ControlCenter
 import com.metroui.launcher.ui.CrashScreen
 import com.metroui.launcher.ui.ClockPickerDialog
 import com.metroui.launcher.ui.HomeScreen
-import com.metroui.launcher.ui.OnboardingCard
+import com.metroui.launcher.ui.SetupScreen
 import com.metroui.launcher.ui.SettingsScreen
 import com.metroui.launcher.ui.components.GlassCard
 import com.metroui.launcher.ui.components.rememberSystemWallpaper
@@ -119,7 +119,7 @@ fun LauncherRoot(activity: ComponentActivity, settings: LauncherSettings) {
     var drawerOpen by remember { mutableStateOf(false) }
     var settingsOpen by remember { mutableStateOf(false) }
     var notesOpen by remember { mutableStateOf(false) }
-    var onboarding by remember { mutableStateOf(!settings.onboarded) }
+    var setupOpen by remember { mutableStateOf(!settings.onboarded) }
     var clockPickerOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
@@ -128,8 +128,9 @@ fun LauncherRoot(activity: ComponentActivity, settings: LauncherSettings) {
         CrashLog.trace("apps loaded: ${AppsRepository.apps.value.size}")
     }
 
-    BackHandler(enabled = settingsOpen || drawerOpen || panelOpen) {
+    BackHandler(enabled = settingsOpen || drawerOpen || panelOpen || setupOpen) {
         when {
+            setupOpen -> { SettingsStore.update { it.copy(onboarded = true) }; setupOpen = false }
             settingsOpen -> settingsOpen = false
             drawerOpen -> drawerOpen = false
             panelOpen -> panelOpen = false
@@ -191,7 +192,8 @@ fun LauncherRoot(activity: ComponentActivity, settings: LauncherSettings) {
                 apps = apps,
                 onClose = { settingsOpen = false },
                 onEditNotes = { notesOpen = true },
-                onPreviewClock = { clockPickerOpen = true }
+                onPreviewClock = { clockPickerOpen = true },
+                onOpenSetup = { settingsOpen = false; setupOpen = true }
             )
         }
     }
@@ -204,15 +206,15 @@ fun LauncherRoot(activity: ComponentActivity, settings: LauncherSettings) {
                 TextButton(onClick = {
                     SettingsStore.update { it.copy(notesText = text) }
                     notesOpen = false
-                }) { Text("Save") }
+                }) { Text("Сохранить") }
             },
-            dismissButton = { TextButton(onClick = { notesOpen = false }) { Text("Cancel") } },
-            title = { Text("Quick note") },
+            dismissButton = { TextButton(onClick = { notesOpen = false }) { Text("Отмена") } },
+            title = { Text("Быстрая заметка") },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    placeholder = { Text("Write something…") },
+                    placeholder = { Text("Напишите что-нибудь…") },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -221,26 +223,19 @@ fun LauncherRoot(activity: ComponentActivity, settings: LauncherSettings) {
         )
     }
 
-    if (onboarding) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.55f))
-                .padding(24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            OnboardingCard(
-                onStart = {
-                    SettingsStore.update { it.copy(onboarded = true) }
-                    onboarding = false
-                },
-                onSetDefault = {
-                    SystemActions.openDefaultLauncher(context)
-                    SettingsStore.update { it.copy(onboarded = true) }
-                    onboarding = false
-                }
-            )
-        }
+    if (setupOpen) {
+        SetupScreen(
+            settings = settings,
+            firstRun = !settings.onboarded,
+            onClose = {
+                SettingsStore.update { it.copy(onboarded = true) }
+                setupOpen = false
+            },
+            onFinish = {
+                SettingsStore.update { it.copy(onboarded = true) }
+                setupOpen = false
+            }
+        )
     }
 
     if (clockPickerOpen) {
